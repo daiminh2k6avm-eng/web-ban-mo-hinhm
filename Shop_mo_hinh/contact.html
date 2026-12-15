@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Hệ & Hỗ Trợ - Nguyen Minh Hobby</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">Nguyen Minh<span>Hobby</span></a>
+        <nav class="nav-links" aria-label="Điều hướng chính">
+            <a href="index.html" class="nav-link">Trang chủ</a>
+            <a href="contact.html" class="nav-link active">Liên hệ</a>
+            <a href="profile.html" class="nav-link">Hồ sơ</a>
+            <a href="cart.html" class="nav-link">Giỏ hàng</a>
+        </nav>
+        <div class="header-actions">
+            <div id="auth-area" class="auth-area"></div>
+            <a href="cart.html" class="cart-btn">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <h1>Liên Hệ &amp; Hỗ Trợ Khách Hàng</h1>
+        <p>Tư vấn mã Gundam, kiểm tra tỉ lệ Figure và hỗ trợ đặt cọc Pre-order chính hãng tại Nguyen Minh Hobby.</p>
+    </section>
+
+    <main class="contact-section">
+        <div class="contact-container">
+            <div class="contact-info-box">
+                <h2>Thông Tin Cửa Hàng</h2>
+                <p>Bạn cần tư vấn về mã Gundam, tỉ lệ figure hay check tình trạng hàng? Hãy liên hệ ngay với <strong>Nguyen Minh Hobby</strong> qua các kênh chính thức dưới đây:</p>
+                <ul class="contact-list">
+                    <li>📞 <strong>Hotline / Zalo:</strong> 0941.030.823 (08:00 – 21:00)</li>
+                    <li>💬 <strong>Fanpage Facebook:</strong> <a href="https://www.facebook.com/antiband12141321" target="_blank" rel="noopener">fb.com/nguyenminhhobby</a></li>
+                    <li>📧 <strong>Email hỗ trợ:</strong> daiminh2k6avm@gmail.com</li>
+                    <li>📍 <strong>Địa chỉ Showroom:</strong> Số 123 Đường Trịnh Văn Bô, Quận Nam Từ Liêm, TP. Hà Nội</li>
+                </ul>
+                <div class="showroom-card">
+                    <strong>🕒 Giờ mở cửa Showroom Hà Nội:</strong><br>
+                    Thứ 2 – Chủ Nhật: 08:30 – 21:00<br>
+                    Hỗ trợ kiểm tra tem Bandai / Good Smile Company trực tiếp tại quầy và nhận đặt cọc Pre-order 30%.
+                </div>
+            </div>
+
+            <div class="contact-form-box">
+                <h3>Gửi Thắc Mắc Cho Shop</h3>
+                <div id="contact-alert" class="form-alert"></div>
+                <form onsubmit="submitContact(event)" novalidate>
+                    <div class="form-group">
+                        <label for="contact-name">Họ và tên *</label>
+                        <input type="text" id="contact-name" placeholder="Nhập họ và tên của bạn" class="contact-input">
+                        <span id="err-contact-name" class="field-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email liên hệ *</label>
+                        <input type="email" id="contact-email" placeholder="collector@gmail.com" class="contact-input">
+                        <span id="err-contact-email" class="field-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-topic">Chủ đề hỗ trợ</label>
+                        <select id="contact-topic" class="contact-input">
+                            <option value="preorder">Tư vấn đặt cọc Pre-order (30%)</option>
+                            <option value="stock">Kiểm tra tồn kho Gundam / Figure</option>
+                            <option value="order">Hỗ trợ đơn hàng đã đặt</option>
+                            <option value="other">Thắc mắc khác</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Nội dung cần hỗ trợ *</label>
+                        <textarea id="contact-message" placeholder="Ví dụ: Hỏi về tình trạng hàng Gundam Barbatos MG 1/100..." rows="4" class="contact-input" style="resize: none;"></textarea>
+                        <span id="err-contact-message" class="field-error"></span>
+                    </div>
+                    <button type="submit" class="contact-submit-btn">Gửi Tin Nhắn</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-contact">
+        <a href="https://zalo.me/0941030823" target="_blank" rel="noopener" class="float-btn zalo-btn" title="Chat Zalo CSKH">Zalo</a>
+        <a href="https://www.facebook.com/antiband12141321" target="_blank" rel="noopener" class="float-btn messenger-btn" title="Chat Facebook Messenger">Chat</a>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Nguyen Minh Hobby - Shop Mô Hình Chính Hãng. Thiết kế trên VS Code.</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

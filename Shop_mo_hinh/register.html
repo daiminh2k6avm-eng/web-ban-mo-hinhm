@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký - Nguyen Minh Hobby</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+    <header class="header">
+        <a href="index.html" class="logo">Nguyen Minh<span>Hobby</span></a>
+        <nav class="nav-links" aria-label="Điều hướng chính">
+            <a href="index.html" class="nav-link">Trang chủ</a>
+            <a href="contact.html" class="nav-link">Liên hệ</a>
+            <a href="profile.html" class="nav-link">Hồ sơ</a>
+            <a href="cart.html" class="nav-link">Giỏ hàng</a>
+        </nav>
+        <div class="header-actions">
+            <a href="login.html" class="auth-link-btn">Đăng nhập</a>
+            <a href="cart.html" class="cart-btn">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <main class="auth-main">
+        <div class="auth-card">
+            <a href="index.html" class="auth-logo">Nguyen Minh<span>Hobby</span></a>
+            <h2>Tạo Tài Khoản Mới</h2>
+            <p class="auth-subtitle">Đăng ký thành viên để tích điểm và đặt hàng nhanh hơn</p>
+
+            <div id="register-alert" class="form-alert"></div>
+
+            <form onsubmit="handleRegister(event)" novalidate>
+                <div class="auth-group">
+                    <label for="reg-name">Họ và tên *</label>
+                    <input type="text" id="reg-name" placeholder="Ví dụ: Nguyễn Quốc Đại Minh" autocomplete="name">
+                    <span id="err-reg-name" class="field-error"></span>
+                </div>
+                <div class="auth-group">
+                    <label for="reg-phone">Số điện thoại *</label>
+                    <input type="tel" id="reg-phone" placeholder="Nhập số điện thoại (10 số)" autocomplete="tel">
+                    <span id="err-reg-phone" class="field-error"></span>
+                </div>
+                <div class="auth-group">
+                    <label for="reg-email">Email *</label>
+                    <input type="email" id="reg-email" placeholder="Nhập địa chỉ email" autocomplete="email">
+                    <span id="err-reg-email" class="field-error"></span>
+                </div>
+                <div class="auth-group">
+                    <label for="reg-password">Mật khẩu *</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="reg-password" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password">
+                        <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('reg-password', this)">Hiện</button>
+                    </div>
+                    <span id="err-reg-password" class="field-error"></span>
+                </div>
+                <div class="auth-group">
+                    <label for="reg-confirm">Xác nhận mật khẩu *</label>
+                    <input type="password" id="reg-confirm" placeholder="Nhập lại mật khẩu" autocomplete="new-password">
+                    <span id="err-reg-confirm" class="field-error"></span>
+                </div>
+                <button type="submit" class="auth-submit-btn register-green">Đăng Ký Tài Khoản</button>
+            </form>
+
+            <div class="auth-links">
+                <p>Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+                <p><a href="index.html" class="back-home">← Quay lại trang chủ</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Nguyen Minh Hobby - Shop Mô Hình Chính Hãng. Thiết kế trên VS Code.</p>
+    </footer>
+
+    <script src="auth.js"></script>
+</body>
+</html>

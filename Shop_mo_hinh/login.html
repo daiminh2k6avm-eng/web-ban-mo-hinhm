@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - Nguyen Minh Hobby</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+    <header class="header">
+        <a href="index.html" class="logo">Nguyen Minh<span>Hobby</span></a>
+        <nav class="nav-links" aria-label="Điều hướng chính">
+            <a href="index.html" class="nav-link">Trang chủ</a>
+            <a href="contact.html" class="nav-link">Liên hệ</a>
+            <a href="profile.html" class="nav-link">Hồ sơ</a>
+            <a href="cart.html" class="nav-link">Giỏ hàng</a>
+        </nav>
+        <div class="header-actions">
+            <a href="register.html" class="auth-link-btn register">Đăng ký</a>
+            <a href="cart.html" class="cart-btn">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <main class="auth-main">
+        <div class="auth-card">
+            <a href="index.html" class="auth-logo">Nguyen Minh<span>Hobby</span></a>
+            <h2>Đăng Nhập Tài Khoản</h2>
+            <p class="auth-subtitle">Chào mừng bạn quay trở lại thế giới mô hình</p>
+
+            <div id="login-alert" class="form-alert"></div>
+
+            <form onsubmit="handleLogin(event)" novalidate>
+                <div class="auth-group">
+                    <label for="login-account">Email hoặc Số điện thoại *</label>
+                    <input type="text" id="login-account" placeholder="Nhập email hoặc SĐT 10 số" autocomplete="username">
+                    <span id="err-login-account" class="field-error"></span>
+                </div>
+                <div class="auth-group">
+                    <label for="login-password">Mật khẩu *</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="login-password" placeholder="Nhập mật khẩu" autocomplete="current-password">
+                        <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('login-password', this)">Hiện</button>
+                    </div>
+                    <span id="err-login-password" class="field-error"></span>
+                </div>
+                <button type="submit" class="auth-submit-btn">Đăng Nhập</button>
+            </form>
+
+            <div class="auth-links">
+                <p>Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></p>
+                <p><a href="index.html" class="back-home">← Quay lại trang chủ</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Nguyen Minh Hobby - Shop Mô Hình Chính Hãng. Thiết kế trên VS Code.</p>
+    </footer>
+
+    <script src="auth.js"></script>
+</body>
+</html>

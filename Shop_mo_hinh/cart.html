@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng Của Tôi - Nguyen Minh Hobby</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">Nguyen Minh<span>Hobby</span></a>
+        <nav class="nav-links" aria-label="Điều hướng chính">
+            <a href="index.html" class="nav-link">Trang chủ</a>
+            <a href="contact.html" class="nav-link">Liên hệ</a>
+            <a href="profile.html" class="nav-link">Hồ sơ</a>
+            <a href="cart.html" class="nav-link active">Giỏ hàng</a>
+        </nav>
+        <div class="header-actions">
+            <div id="auth-area" class="auth-area"></div>
+            <a href="cart.html" class="cart-btn">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <h1>Giỏ Hàng &amp; Thanh Toán</h1>
+        <p>Kiểm tra lại số lượng mô hình, áp dụng miễn phí vận chuyển (đơn từ 1.000.000đ) và xác nhận giao hàng.</p>
+    </section>
+
+    <main class="cart-page-container">
+        <div class="cart-page-grid">
+            <!-- Cột trái: Danh sách sản phẩm trong giỏ -->
+            <section class="cart-panel">
+                <div class="profile-card-header">
+                    <h2>🛒 Danh Sách Sản Phẩm</h2>
+                    <span id="cart-page-count" class="member-tier-badge">0 sản phẩm</span>
+                </div>
+                <div id="cart-page-items"></div>
+            </section>
+
+            <!-- Cột phải: Tóm tắt & Form thanh toán -->
+            <section class="cart-panel">
+                <h2>📦 Tóm Tắt &amp; Thông Tin Giao Hàng</h2>
+
+                <div class="summary-line">
+                    <span>Tạm tính:</span>
+                    <strong id="summary-subtotal">0đ</strong>
+                </div>
+                <div class="summary-line">
+                    <span>Phí vận chuyển:</span>
+                    <span id="summary-shipping">0đ</span>
+                </div>
+                <div class="summary-total">
+                    <span>TỔNG CỘNG:</span>
+                    <span id="summary-total">0đ</span>
+                </div>
+
+                <div id="cart-alert" class="form-alert"></div>
+
+                <form id="cart-checkout-form" onsubmit="submitCartPageOrder(event)" novalidate>
+                    <div class="form-group">
+                        <label for="cart-cus-name">Họ và tên người nhận *</label>
+                        <input type="text" id="cart-cus-name" class="form-control" placeholder="Nhập họ tên người nhận">
+                        <span id="err-cart-name" class="field-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="cart-cus-phone">Số điện thoại *</label>
+                        <input type="tel" id="cart-cus-phone" class="form-control" placeholder="Nhập SĐT 10 số">
+                        <span id="err-cart-phone" class="field-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="cart-cus-address">Địa chỉ nhận hàng *</label>
+                        <textarea id="cart-cus-address" rows="3" class="form-control" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/TP" style="resize: none;"></textarea>
+                        <span id="err-cart-address" class="field-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="cart-cus-note">Ghi chú đơn hàng (tùy chọn)</label>
+                        <input type="text" id="cart-cus-note" class="form-control" placeholder="Ví dụ: Giao giờ hành chính, bọc chống sốc kỹ...">
+                    </div>
+
+                    <div class="payment-options">
+                        <strong style="margin-bottom:4px;">Phương thức thanh toán:</strong>
+                        <label><input type="radio" name="paymentMethod" value="Thanh toán khi nhận hàng (COD)" checked> Thanh toán khi nhận hàng (COD)</label>
+                        <label><input type="radio" name="paymentMethod" value="Chuyển khoản ngân hàng (VietQR)"> Chuyển khoản ngân hàng (VietQR)</label>
+                        <label><input type="radio" name="paymentMethod" value="Đặt cọc Pre-order (30%)"> Đặt cọc Pre-order (30% giá trị)</label>
+                    </div>
+
+                    <button type="submit" class="checkout-btn">Xác Nhận Đặt Hàng</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <div class="floating-contact">
+        <a href="https://zalo.me/0941030823" target="_blank" rel="noopener" class="float-btn zalo-btn" title="Chat Zalo CSKH">Zalo</a>
+        <a href="https://www.facebook.com/antiband12141321" target="_blank" rel="noopener" class="float-btn messenger-btn" title="Chat Facebook Messenger">Chat</a>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Nguyen Minh Hobby - Shop Mô Hình Chính Hãng. Thiết kế trên VS Code.</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

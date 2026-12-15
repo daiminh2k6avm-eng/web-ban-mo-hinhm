@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ Sơ Cá Nhân - Nguyen Minh Hobby</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">Nguyen Minh<span>Hobby</span></a>
+        <nav class="nav-links" aria-label="Điều hướng chính">
+            <a href="index.html" class="nav-link">Trang chủ</a>
+            <a href="contact.html" class="nav-link">Liên hệ</a>
+            <a href="profile.html" class="nav-link active">Hồ sơ</a>
+            <a href="cart.html" class="nav-link">Giỏ hàng</a>
+        </nav>
+        <div class="header-actions">
+            <div id="auth-area" class="auth-area"></div>
+            <a href="cart.html" class="cart-btn">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <h1>Hồ Sơ Nhà Sưu Tầm</h1>
+        <p>Quản lý thông tin giao hàng mặc định và theo dõi lịch sử đơn đặt mô hình của bạn.</p>
+    </section>
+
+    <main class="profile-container">
+        <div class="profile-grid">
+            <!-- Cột 1: Thông tin tài khoản thành viên -->
+            <section class="profile-card">
+                <div class="profile-card-header">
+                    <h2>👤 Thông Tin Cá Nhân</h2>
+                    <span class="member-tier-badge">Collector Member</span>
+                </div>
+
+                <div class="profile-avatar-row">
+                    <div id="avatar-initials" class="avatar-circle">NM</div>
+                    <div>
+                        <strong id="display-user-name" style="font-size:16px;">Khách hàng</strong>
+                        <p id="display-user-email" style="font-size:13px;color:#aaa;margin-top:2px;"></p>
+                    </div>
+                </div>
+
+                <div id="profile-alert" class="form-alert"></div>
+
+                <form id="profile-form" onsubmit="updateUserProfile(event)" novalidate>
+                    <div class="auth-group">
+                        <label for="prof-name">Họ và tên *</label>
+                        <input type="text" id="prof-name" placeholder="Họ và tên">
+                        <span id="err-prof-name" class="field-error"></span>
+                    </div>
+                    <div class="auth-group">
+                        <label for="prof-phone">Số điện thoại *</label>
+                        <input type="tel" id="prof-phone" placeholder="Số điện thoại (10 số)">
+                        <span id="err-prof-phone" class="field-error"></span>
+                    </div>
+                    <div class="auth-group">
+                        <label for="prof-email">Email đăng ký (Không thể đổi)</label>
+                        <input type="email" id="prof-email" readonly style="opacity: 0.7; cursor: not-allowed;">
+                    </div>
+                    <div class="auth-group">
+                        <label for="prof-address">Địa chỉ giao hàng mặc định</label>
+                        <textarea id="prof-address" rows="3" placeholder="Nhập địa chỉ nhận mô hình của bạn..." style="resize: none;"></textarea>
+                    </div>
+                    <button type="submit" class="auth-submit-btn">Lưu Thay Đổi Hồ Sơ</button>
+                </form>
+            </section>
+
+            <!-- Cột 2: Lịch sử đơn hàng từ localStorage -->
+            <section class="profile-card">
+                <div class="profile-card-header">
+                    <h2>📦 Lịch Sử Đặt Hàng</h2>
+                    <span id="order-count-badge" class="order-count-pill">0 đơn hàng</span>
+                </div>
+                <div id="order-history-list" class="order-history-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Nguyen Minh Hobby - Shop Mô Hình Chính Hãng. Thiết kế trên VS Code.</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script>
+        function getInitials(name) {
+            if (!name) return 'NM';
+            const parts = name.trim().split(/\s+/);
+            return parts.length >= 2
+                ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+                : name.slice(0, 2).toUpperCase();
+        }
+
+        function loadProfilePage() {
+            const currentUser = JSON.parse(localStorage.getItem('hobby_current_user'));
+            if (!currentUser) {
+                alert('⚠️ Vui lòng đăng nhập để xem thông tin hồ sơ cá nhân!');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('avatar-initials').textContent = getInitials(currentUser.name);
+            document.getElementById('display-user-name').textContent = currentUser.name;
+            document.getElementById('display-user-email').textContent = currentUser.email;
+            document.getElementById('prof-name').value = currentUser.name || '';
+            document.getElementById('prof-phone').value = currentUser.phone || '';
+            document.getElementById('prof-email').value = currentUser.email || '';
+            document.getElementById('prof-address').value = currentUser.address || '';
+
+            renderOrderHistory(currentUser.email);
+        }
+
+        function updateUserProfile(event) {
+            event.preventDefault();
+            clearFormAlert('profile-alert');
+
+            const currentUser = JSON.parse(localStorage.getItem('hobby_current_user'));
+            if (!currentUser) return;
+
+            const name = document.getElementById('prof-name').value.trim();
+            const phone = document.getElementById('prof-phone').value.trim();
+            const address = document.getElementById('prof-address').value.trim();
+            const phoneRegex = /^(0[3|5|7|8|9])[0-9]{8}$/;
+            let valid = true;
+
+            if (name.length < 2) {
+                setFieldError('prof-name', 'err-prof-name', 'Vui lòng nhập họ tên hợp lệ.');
+                valid = false;
+            } else {
+                setFieldError('prof-name', 'err-prof-name', '');
+            }
+
+            if (!phoneRegex.test(phone)) {
+                setFieldError('prof-phone', 'err-prof-phone', 'Số điện thoại phải gồm 10 chữ số hợp lệ.');
+                valid = false;
+            } else {
+                setFieldError('prof-phone', 'err-prof-phone', '');
+            }
+
+            if (!valid) return;
+
+            currentUser.name = name;
+            currentUser.phone = phone;
+            currentUser.address = address;
+
+            localStorage.setItem('hobby_current_user', JSON.stringify(currentUser));
+
+            let users = JSON.parse(localStorage.getItem('hobby_users')) || [];
+            const idx = users.findIndex(u => u.email === currentUser.email);
+            if (idx !== -1) {
+                users[idx] = currentUser;
+                localStorage.setItem('hobby_users', JSON.stringify(users));
+            }
+
+            document.getElementById('avatar-initials').textContent = getInitials(currentUser.name);
+            document.getElementById('display-user-name').textContent = currentUser.name;
+            updateHeaderAuth();
+            showFormAlert('profile-alert', '✅ Cập nhật thông tin hồ sơ thành công!', 'success');
+        }
+
+        function renderOrderHistory(userEmail) {
+            const listEl = document.getElementById('order-history-list');
+            const badgeEl = document.getElementById('order-count-badge');
+            const allOrders = JSON.parse(localStorage.getItem('hobby_orders')) || [];
+
+            const userOrders = allOrders.filter(o => !o.userEmail || o.userEmail === userEmail);
+            badgeEl.textContent = `${userOrders.length} đơn hàng`;
+
+            if (userOrders.length === 0) {
+                listEl.innerHTML = `
+                    <div class="empty-orders">
+                        <p>Bạn chưa có đơn đặt mô hình nào.</p>
+                        <a href="index.html" class="auth-link-btn" style="display: inline-block; margin-top: 12px;">Khám phá bộ sưu tập ngay</a>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = userOrders.slice().reverse().map(order => `
+                <div class="order-item-card">
+                    <div class="order-top-row">
+                        <span class="order-id">Mã đơn: <strong>#${order.id}</strong></span>
+                        <span class="order-status">${order.status || 'Đã xác nhận'}</span>
+                    </div>
+                    <p class="order-meta">🕒 Ngày đặt: ${order.date}</p>
+                    <p class="order-meta">📍 Giao tới: ${order.address} (${order.phone})</p>
+                    <p class="order-meta">💳 Thanh toán: ${order.paymentMethod || 'COD'}</p>
+                    <ul class="order-products-mini">
+                        ${order.items.map(it => `<li>• ${it.name} <strong>(x${it.quantity})</strong> — ${(it.price * it.quantity).toLocaleString('vi-VN')}đ</li>`).join('')}
+                    </ul>
+                    <div class="order-bottom-row">
+                        <span>Tổng thanh toán:</span>
+                        <strong class="order-total-price">${order.total.toLocaleString('vi-VN')}đ</strong>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProfilePage);
+    </script>
+</body>
+</html>
